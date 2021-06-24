@@ -1,5 +1,5 @@
 ## Main
-A modern variation of the NewFastDepth branch, which is a SwiftUI implementation of FastDepth. It uses a CoreML model to generate a heat map representing the depth of all points in the image. Using this depth map, the application is able to generate point clouds based on the predicted depths of each pixel in the image. This implementation is the current version of the Depth Viewer app. For more information on the structure of this application, read the NewFastDepth page.
+A modern variation of the [NewFastDepth](https://github.com/occamLab/DepthPrediction/tree/NewFastDepth) branch, which is a SwiftUI implementation of FastDepth. It uses a CoreML model to generate a heat map representing the depth of all points in the image. Using this depth map, the application is able to generate point clouds based on the predicted depths of each pixel in the image. This implementation is the current version of the Depth Viewer app. For more information on the structure of this application, read the [NewFastDepth page](https://github.com/occamLab/DepthPrediction/wiki/NewFastDepth).
 
 ### Updates
 
