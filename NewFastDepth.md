@@ -35,7 +35,7 @@ The most important file in the application. This file includes the `ARViewProvid
 
 ### Viewing Point Clouds
 
-To view point clouds, 
+To view point clouds, you need access to your phone's App Data. After running the Depth Viewer app and grabbing some point clouds by pressing the "Generate Cloud" button while aiming your camera at objects and rooms you want to capture. Once you are done, plug your phone into your machine running Xcode with the Depth Viewer program. On the top menu, click `Window --> Devices and Simulators` (the keyboard shortcut for this is Shift + Command + 2). 
 
 
 
