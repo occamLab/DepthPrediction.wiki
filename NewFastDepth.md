@@ -1,12 +1,14 @@
 ## NewFastDepth
 
 A SwiftUI implementation of the FastDepth app and algorithm with point cloud generation. This application was [merged](https://github.com/occamLab/DepthPrediction/pull/3) into the main branch on June 22, 2021, and as a result, the structures of both applications are extremely similar. 
+***
 
 ### Function
 
 The app uses the FastDepth CoreML model `FastDepth.mlmodel` to create a heat map of a two-dimensional image, where the pixels in the map get darker the farther away that pixel is. Likewise, points in an image that are closer get represented by lighter pixels in the heat map. The interface of the app shows the live camera input and the heat map of what is in the camera. Figure 1 shows what the app's interface looks like. (For ideal results, make sure your device's rotation is locked on portrait and turn your phone sideways so that your camera is on the upper left side of your phone facing away from you.)
 
 Additionally, there is a button on the top of the screen that reads "Generate Cloud" and a slider. The slider is there for debugging purposes and does not do anything when used. The button generates a CSV file that can be plotted as a point cloud of the camera input. The data points are generated based on the values of the predicted depth of each pixel, and the file `ptcloud.m` is a MATLAB script that can be used to visualize these point clouds. A step-by-step process on how to access and view these point clouds can be found in the section headed **Viewing Point Clouds**.
+***
 
 ### Structure
 
@@ -28,15 +30,12 @@ A file that creates point clouds for phones with LiDAR. If a phone is detected t
 
 #### ARViewProvider.swift
 
-The most important file in the application. This file includes the `ARViewProvider` class, which configures the app, runs the app sessions, and accounts for most of the functionality of this app. 
+The most important file in the application. This file includes the `ARViewProvider` class, which configures the app, runs the app sessions, and accounts for most of the functionality of this app. In the `session(_:didUpdate:)` function, point clouds are written from both LiDAR data (if applicable) and depth map data if the "Generate Cloud" button is pressed. The `visionRequestDidComplete(request:error:)` function runs when a request is sent to the vision model (instantiated in the function `runModel()`). The function checks that we have results for our 
+***
 
 ### Viewing Point Clouds
 
 To view point clouds, 
-
-
-
-
 
 
 
