@@ -1,6 +1,8 @@
 ## NewFastDepth
 
-A SwiftUI implementation of the FastDepth app and algorithm with point cloud generation. This application was [merged](https://github.com/occamLab/DepthPrediction/pull/3) into the main branch on June 22, 2021, and as a result, the structures of both applications are extremely similar. 
+A SwiftUI implementation of the FastDepth app and algorithm with point cloud generation. This application was [merged](https://github.com/occamLab/DepthPrediction/pull/3) into the main branch on June 22, 2021, and as a result, the structures of both applications are extremely similar. Shown below is the application icon.
+
+![AppIcon](https://github.com/occamLab/DepthPrediction/blob/main/Depth%20Viewer/Assets.xcassets/AppIcon.appiconset/appicon.png)
 ***
 
 ### Function
