@@ -30,7 +30,7 @@ A file that creates point clouds for phones with LiDAR. If a phone is detected t
 
 #### ARViewProvider.swift
 
-The most important file in the application. This file includes the `ARViewProvider` class, which configures the app, runs the app sessions, and accounts for most of the functionality of this app. In the `session(_:didUpdate:)` function, point clouds are written from both LiDAR data (if applicable) and depth map data if the "Generate Cloud" button is pressed. The `visionRequestDidComplete(request:error:)` function runs when a request is sent to the vision model (instantiated in the function `runModel()`). The function checks that we have results for our 
+The most important file in the application. This file includes the `ARViewProvider` class, which configures the app, runs the app sessions, and accounts for most of the functionality of this app. In the `session(_:didUpdate:)` function, point clouds are written from both LiDAR data (if applicable) and depth map data if the "Generate Cloud" button is pressed. The `visionRequestDidComplete(request:error:)` function runs once a request has finished being sent to the vision model (instantiated in the function `runModel()`). The function checks that `VNCoreMLFeatureEvaluation` has a value, and if so processes that value. First, it creates an MLMultiArray variable that takes in the data. The MLMultiArray is a 224x224 matrix where each cell of the matrix contains the depth value for the corresponding pixel in the image. It then converts the MultiArray to a UIImage to be displayed in the app UI and a nested array of floats to allow for easier image parsing/processing. 
 ***
 
 ### Viewing Point Clouds
