@@ -3,7 +3,10 @@ A modern variation of the [NewFastDepth](https://github.com/occamLab/DepthPredic
 
 ### Updates
 
-Since that branch was [merged](https://github.com/occamLab/DepthPrediction/pull/3) into the main/master branch on June 22, 2021, there have been numerous updates with the app listed below. The updates are listed in order from most recent to oldest.
+Since the original NewFastDepth branch was [merged](https://github.com/occamLab/DepthPrediction/pull/3) into the main/master branch on June 22, 2021, there have been numerous updates with the app listed below. The updates are listed in order from most recent to oldest.
+
+June 30, 2021
+- The [firebase](https://github.com/occamLab/DepthPrediction/tree/firebase) branch was [merged](https://github.com/occamLab/DepthPrediction/pull/4) into main, now enabling a connection between our app and the Google Firebase backend. Our app's data is sent to the Clew Sandbox server.
 
 June 24, 2021
 - All outdated FastDepth files from the FastDepth branch that still existed within the main channel from a previous merge have been removed.
