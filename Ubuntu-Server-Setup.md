@@ -12,21 +12,21 @@ After installing drivers, you should be able to run `nvidia-settings` from termi
 Cuda can be a bit trickier to install, as hardware compatibility is not as widely spread as it is on normal drivers. Below is a table of compatible CUDA versions based on your graphics card.
 Check GPU compute capability [here](https://developer.nvidia.com/cuda-gpus)
 
-Cuda Version | Max Compute Capability | Min Compute Capability
+|Cuda Version | Max Compute Capability | Min Compute Capability|
 -----------------------------------------------------------
-Cuda 6.0 | 1.0 |  3.5
-Cuda 6.5 | 1.1 | 5.x
-Cuda 7.0 | 2.0 | 5.x
-Cuda 7.5 | 2.0 | 5.x
-Cuda 8.0 | 2.0 | 6.x
-Cuda 9.0 | 3.0 | 7.2
-Cuda 9.1 | 3.0 | 7.2
-Cuda 9.2 | 3.0 | 7.2
-Cuda 10 | 3.0 | 7.5
-Cuda 10.1 | 3.0 | 
-Cuda 10.2 | 3.0 | 
-Cuda 11.0 | | 8.0
-Cuda 11.3 | | 8.6
+|Cuda 6.0 | 1.0 |  3.5|
+|Cuda 6.5 | 1.1 | 5.x|
+|Cuda 7.0 | 2.0 | 5.x|
+|Cuda 7.5 | 2.0 | 5.x|
+|Cuda 8.0 | 2.0 | 6.x|
+|Cuda 9.0 | 3.0 | 7.2|
+|Cuda 9.1 | 3.0 | 7.2|
+|Cuda 9.2 | 3.0 | 7.2|
+|Cuda 10 | 3.0 | 7.5|
+|Cuda 10.1 | 3.0 |
+|Cuda 10.2 | 3.0 | 
+|Cuda 11.0 | | 8.0|
+|Cuda 11.3 | | 8.6|
 
 [Cuda Downloads](https://developer.nvidia.com/cuda-toolkit-archive). These are available in the same runfile configurations as the drivers are. Run `nvidia-smi` to ensure that the installation was successful. If it comes up with an error due to "driver and library version mismatch", reboot the system. If the issue persists, there was some issue either with the driver version installed or the CUDA version installed. 
 
