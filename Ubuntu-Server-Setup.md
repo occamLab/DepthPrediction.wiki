@@ -1,0 +1,54 @@
+Running Deep Learning models and neural networks locally can be difficult, as these models often depend on outdated libraries, hardware, and sometimes older versions of python. This is a guide on how to set up an Ubuntu machine to easily handle loading different neural networks found online.
+
+## Hardware Setup
+Most (if not all) models depend on CUDA in some way. CUDA is a parallel computing platform and application programming interface model created by Nvidia, and as such only runs on Nvidia GPUs. The server in the Occam Lab contains three Nvidia GPUs, two Quadro K5000s and a Quadro K420. The first part of setup is to install the proper Nvidia drivers and CUDA version.
+
+### Installing Drivers
+First, check what graphics cards are installed in your system by running `spci -vnn | grep VGA`. On [Nvidia's Driver Download Site](https://www.nvidia.com/Download/index.aspx?lang=en-us) you will be able to input the specific graphics card and OS (Linux 64 bit) and install compatible drivers. Install the .run file and execute the installer by running `sudo bash <name of runfile>.run` in the directory that the file was downloaded to. 
+
+After installing drivers, you should be able to run `nvidia-settings` from terminal. If the settings window appears blank, it can sometimes help to restart the machine. From the settings window, you should be able to see basic information about the GPU in your system.
+
+### Installing CUDA
+Cuda can be a bit trickier to install, as hardware compatibility is not as widely spread as it is on normal drivers. Below is a table of compatible CUDA versions based on your graphics card.
+Check GPU compute capability [here](https://developer.nvidia.com/cuda-gpus)
+
+Cuda Version | Max Compute Capability | Min Compute Capability
+-----------------------------------------------------------
+Cuda 6.0 | 1.0 |  3.5
+---------------------------
+Cuda 6.5 | 1.1 | 5.x
+---------------------------
+Cuda 7.0 | 2.0 | 5.x
+---------------------------
+Cuda 7.5 | 2.0 | 5.x
+---------------------------
+Cuda 8.0 | 2.0 | 6.x
+---------------------------
+Cuda 9.0 | 3.0 | 7.2
+---------------------------
+Cuda 9.1 | 3.0 | 7.2
+---------------------------
+Cuda 9.2 | 3.0 | 7.2
+---------------------------
+Cuda 10 | 3.0 | 7.5
+---------------------------
+Cuda 10.1 | 3.0 | 
+---------------------------
+Cuda 10.2 | 3.0 | 
+---------------------------
+Cuda 11.0 | | 8.0
+---------------------------
+Cuda 11.3 | | 8.6
+---------------------------
+[Cuda Downloads](https://developer.nvidia.com/cuda-toolkit-archive). These are available in the same runfile configurations as the drivers are. Run `nvidia-smi` to ensure that the installation was successful. If it comes up with an error due to "driver and library version mismatch", reboot the system. If the issue persists, there was some issue either with the driver version installed or the CUDA version installed. 
+
+Note that when you install a driver and run `nvidia-smi` it may say your CUDA version is higher than what your graphics card officially supports. The version stated in `nvidia-smi` is the maximum CUDA version that the installed driver can run, not the maximum version that the GPU can run. To check the actual installed version of CUDA on your machine, simply run `nvcc --version`.
+
+## Software Setup
+### Conda
+To keep environment management simple, we will be installing anaconda. Anaconda is a virtual environment manager and package manager. Conda is helpful as you can create separate virtual environments for different projects, and update packages and python versions based on the dependencies of that single project. This becomes very useful when you encounter an older project that requires python2 and very old libraries, and you can run it in a virtual environment rather than change the system versions of installed packages. Follow [this guide](https://docs.conda.io/projects/conda/en/latest/user-guide/install/) to install Conda. Choose the miniconda option.
+
+To create a new conda environment, simply run `conda create --name <environment name>`. Within the environment, you can install packages by running `conda install 'package name=desired version'` to install different versions of packages without messing with the system-wide packages. 
+
+### Pytorch
+Within a conda environment, install pytorch using `https://pytorch.org/get-started/previous-versions/`. It is important that the
