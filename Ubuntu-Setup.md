@@ -4,7 +4,7 @@ Running Deep Learning models and neural networks locally can be difficult, as th
 Most (if not all) models depend on CUDA in some way. CUDA is a parallel computing platform and application programming interface model created by Nvidia, and as such only runs on Nvidia GPUs. The server in the Occam Lab contains three Nvidia GPUs, two Quadro K5000s and a Quadro K420. The first part of setup is to install the proper Nvidia drivers and CUDA version.
 
 ### Installing Drivers
-First, check what graphics cards are installed in your system by running `spci -vnn | grep VGA`. On [Nvidia's Driver Download Site](https://www.nvidia.com/Download/index.aspx?lang=en-us) you will be able to input the specific graphics card and OS (Linux 64 bit) and install compatible drivers. Install the .run file and execute the installer by running `sudo bash <name of runfile>.run` in the directory that the file was downloaded to. 
+First, check what graphics cards are installed in your system by running `lspci -vnn | grep VGA`. On [Nvidia's Driver Download Site](https://www.nvidia.com/Download/index.aspx?lang=en-us) you will be able to input the specific graphics card and OS (Linux 64 bit) and install compatible drivers. Install the .run file and execute the installer by running `sudo bash <name of runfile>.run` in the directory that the file was downloaded to. 
 
 After installing drivers, you should be able to run `nvidia-settings` from terminal. If the settings window appears blank, it can sometimes help to restart the machine. From the settings window, you should be able to see basic information about the GPU in your system.
 
