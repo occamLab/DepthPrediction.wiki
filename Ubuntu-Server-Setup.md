@@ -15,31 +15,31 @@ Check GPU compute capability [here](https://developer.nvidia.com/cuda-gpus)
 Cuda Version | Max Compute Capability | Min Compute Capability
 -----------------------------------------------------------
 Cuda 6.0 | 1.0 |  3.5
----------------------------
+
 Cuda 6.5 | 1.1 | 5.x
----------------------------
+
 Cuda 7.0 | 2.0 | 5.x
----------------------------
+
 Cuda 7.5 | 2.0 | 5.x
----------------------------
+
 Cuda 8.0 | 2.0 | 6.x
----------------------------
+
 Cuda 9.0 | 3.0 | 7.2
----------------------------
+
 Cuda 9.1 | 3.0 | 7.2
----------------------------
+
 Cuda 9.2 | 3.0 | 7.2
----------------------------
+
 Cuda 10 | 3.0 | 7.5
----------------------------
+
 Cuda 10.1 | 3.0 | 
----------------------------
+
 Cuda 10.2 | 3.0 | 
----------------------------
+
 Cuda 11.0 | | 8.0
----------------------------
+
 Cuda 11.3 | | 8.6
----------------------------
+
 [Cuda Downloads](https://developer.nvidia.com/cuda-toolkit-archive). These are available in the same runfile configurations as the drivers are. Run `nvidia-smi` to ensure that the installation was successful. If it comes up with an error due to "driver and library version mismatch", reboot the system. If the issue persists, there was some issue either with the driver version installed or the CUDA version installed. 
 
 Note that when you install a driver and run `nvidia-smi` it may say your CUDA version is higher than what your graphics card officially supports. The version stated in `nvidia-smi` is the maximum CUDA version that the installed driver can run, not the maximum version that the GPU can run. To check the actual installed version of CUDA on your machine, simply run `nvcc --version`.
@@ -51,4 +51,14 @@ To keep environment management simple, we will be installing anaconda. Anaconda 
 To create a new conda environment, simply run `conda create --name <environment name>`. Within the environment, you can install packages by running `conda install 'package name=desired version'` to install different versions of packages without messing with the system-wide packages. 
 
 ### Pytorch
-Within a conda environment, install pytorch using `https://pytorch.org/get-started/previous-versions/`. It is important that the
+Within a conda environment, install pytorch using `https://pytorch.org/get-started/previous-versions/`. It is important that the version of pytorch installed is compatible with the CUDA version. [This page](https://pytorch.org/get-started/previous-versions/) is useful to see the different versions of pytorch compatible with CUDA versions. To see your version of CUDA, run `nvcc --version`.
+
+Note that for GPUs with compute compatibility 3.0 and earlier, pytorch will refuse to run and will return an error along the lines of `PyTorch no longer supports this GPU because it is too old. The minimum cuda capability that we support is 3.5.` In this case, you can install Pytorch from source (instructions coming soon) and the error should be fixed.
+
+### Tensorflow
+You must install tensorflow while creating the conda environment. Run 
+`conda create -n tf tensorflow
+conda activate tf` or
+`conda create -n tf-gpu tensorflow-gpu
+conda activate tf-gpu` (recommended). 
+Once again, make sure that the version of tensorflow you install is compatible with your version of CUDA. A table can be found [here](https://www.tensorflow.org/install/source#gpu). To check your version of gcc, run `gcc --version`.
