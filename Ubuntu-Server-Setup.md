@@ -12,8 +12,9 @@ After installing drivers, you should be able to run `nvidia-settings` from termi
 Cuda can be a bit trickier to install, as hardware compatibility is not as widely spread as it is on normal drivers. Below is a table of compatible CUDA versions based on your graphics card.
 Check GPU compute capability [here](https://developer.nvidia.com/cuda-gpus)
 
-|Cuda Version | Max Compute Capability | Min Compute Capability|
------------------------------------------------------------
+
+| Cuda Version  | Max Compute Capability | Min Compute Capability   |
+| :------------- | :----------: | -----------: |
 |Cuda 6.0 | 1.0 |  3.5|
 |Cuda 6.5 | 1.1 | 5.x|
 |Cuda 7.0 | 2.0 | 5.x|
