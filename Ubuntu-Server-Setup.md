@@ -13,7 +13,7 @@ Cuda can be a bit trickier to install, as hardware compatibility is not as widel
 Check GPU compute capability [here](https://developer.nvidia.com/cuda-gpus)
 
 
-| Cuda Version  | Max Compute Capability | Min Compute Capability   |
+| Cuda Version  | Min Compute Capability | Max Compute Capability   |
 | :------------- | :----------: | -----------: |
 |Cuda 6.0 | 1.0 |  3.5|
 |Cuda 6.5 | 1.1 | 5.x|
