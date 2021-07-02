@@ -54,5 +54,6 @@ Once again, make sure that the version of tensorflow you install is compatible w
 
 ### Changes made to repos
 __votenet__
+
 From the original votenet repo, we replaced all instances of 'AT_CHECK' with 'TORCH_CHECK' for all files inside of `pointnet2/_ext_src/etc` and `pointnet2/_ext_src/include`. This is due to an API change in pytorch since the repo was written. We also changed `pointnet2/setup.py`. Line 17 was added in to set the paths to the c++ files and dependencies.
 
