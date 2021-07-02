@@ -10,4 +10,4 @@ Using the Fast Depth MLmodel algorithm, we are able to feed frames of a live vid
 Using the generated heatmaps, this app is able to project the points into world-space using camera intrinsics and transformations, and can generate point clouds for given scenes. Within a single app session, these point clouds will all be in the same space, thus allowing for multiple point clouds to be plotted together. For LiDAR enabled phones, we also generate point clouds given LiDAR data.
 
 ## Wiki Overview
-The pages in this wiki provide guidance for 
+The pages in this wiki provide in-depth descriptions of the work done in each branch, as well as in-depth descriptions of the app architecture. In addition, we provide descriptions of our work implementing Google Firebase analytics and the process of setting up an Ubuntu machine to run some of the offline models and training scripts that we intend to run.
