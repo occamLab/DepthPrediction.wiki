@@ -46,6 +46,23 @@ Another important function is `getMeshArrays()`, which extracts the meshes creat
 
 #### Modifications to AppDelegate.swift
 
-This file, which initializes and defines certain states of the app, has been modified to allow for Firebase connectivity. The main `application(_:didFinishLaunchingWithOptions:)` function has been modified to generate a unique UID for every user that uses the app for the first time. This UID is useful, since it helps to connect every section of logged data to a user. The other functions remain untouched.
+This file, which initializes and defines certain states of the app, has been modified to allow for Firebase connectivity. The main `application(_:didFinishLaunchingWithOptions:)` function has been modified to generate a unique UID for every user that uses the app for the first time. This UID is useful, since it helps to connect every section of logged data to a user. The other functions remain untouched. Below is the code, which is very universal and can be applied to any application under the `application()` function.
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        FirebaseApp.configure()
+        if (Auth.auth().currentUser == nil) {
+            Auth.auth().signInAnonymously() { (authResult, error) in
+                guard let authResult = authResult else {
+                    print("login error", error!.localizedDescription)
+                    return
+                }
+                print("successful login \(String(describing: Auth.auth().currentUser?.uid))")
+            }
+        }
+        //
+        // Here would be the code that would open your ContentView/ViewController
+        //
+        return true
+    }
 
 **Note** that the UID is a completely random string and does not store any of the user's personal information. 
