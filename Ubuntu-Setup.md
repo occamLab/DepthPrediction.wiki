@@ -42,7 +42,7 @@ To create a new conda environment, simply run `conda create --name <environment 
 ### Pytorch
 Within a conda environment, install pytorch using `https://pytorch.org/get-started/previous-versions/`. It is important that the version of pytorch installed is compatible with the CUDA version. [This page](https://pytorch.org/get-started/previous-versions/) is useful to see the different versions of pytorch compatible with CUDA versions. To see your version of CUDA, run `nvcc --version`.
 
-Note that for GPUs with compute compatibility 3.0 and earlier, pytorch will refuse to run and will return an error along the lines of `PyTorch no longer supports this GPU because it is too old. The minimum cuda capability that we support is 3.5.` In this case, you can install Pytorch from source ([instructions](https://github.com/pytorch/pytorch#from-source)) and the error should be fixed.
+Note that for GPUs with compute compatibility 3.0 and earlier, pytorch will refuse to run and will return an error along the lines of `PyTorch no longer supports this GPU because it is too old. The minimum cuda capability that we support is 3.5.` In this case, you can install Pytorch from source ([instructions](https://github.com/pytorch/pytorch#from-source)) and the error should be fixed. Some repositories, though, set their own requirements, and in those cases the custom pytorch installation will not work.
 
 ### Tensorflow
 You must install tensorflow while creating the conda environment. Run 
