@@ -52,7 +52,7 @@ conda activate tf` or
 conda activate tf-gpu` (recommended). 
 Once again, make sure that the version of tensorflow you install is compatible with your version of CUDA. A table can be found [here](https://www.tensorflow.org/install/source#gpu). To check your version of gcc, run `gcc --version`.
 
-### Repo-Specific Issues
+### Changes made to repos
 __votenet__
-When using a graphics card with CUDA capability 3.0, the votenet network may return an error stating `ValueError: Unknown CUDA arch (3.0+PTX) or GPU not supported`. To fix this, go to the directory in which the torch package is installed (with conda it should be in `~/miniconda3/envs/'your environment name'/lib/'your version of python, e.g. python3.7'/site-packages/torch/utils`, and line 1575 of cpp_extensions.py to include '3.0' in the `supported_arches` list. We have to do this because a typical installation of pytorch wouldn't support a GPU with compute capability 3.0, but our installation from source does.
+From the original votenet repo, we replaced all instances of 'AT_CHECK' with 'TORCH_CHECK' for all files inside of `pointnet2/_ext_src/etc` and `pointnet2/_ext_src/include`. This is due to an API change in pytorch since the repo was written. We also changed `pointnet2/setup.py`. Line 17 was added in to set the paths to the c++ files and dependencies.
 
