@@ -51,3 +51,6 @@ conda activate tf` or
 `conda create -n tf-gpu tensorflow-gpu
 conda activate tf-gpu` (recommended). 
 Once again, make sure that the version of tensorflow you install is compatible with your version of CUDA. A table can be found [here](https://www.tensorflow.org/install/source#gpu). To check your version of gcc, run `gcc --version`.
+
+### Repo-Specific Issues
+When using a graphics card with CUDA capability 3.0, the votenet network may return an error stating `ValueError: Unknown CUDA arch (3.0+PTX) or GPU not supported`. To fix this, go to the directory in which the torch package is installed (with conda it should be in `~/miniconda3/envs/'your environment name'/lib/'your version of python, e.g. python3.7'/site-packages/torch/utils`, and line 1575 of cpp_extensions.py to include '3.0' in the `supported_arches` list. We have to do this because a typical installation of pytorch wouldn't support a GPU with compute capability 3.0, but our installation from source does. 
