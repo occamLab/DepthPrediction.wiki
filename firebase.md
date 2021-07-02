@@ -27,20 +27,7 @@ Following the struct, there is the class `TrialManager`, which manages trials, o
 
 #### ARExtensions.swift
 
-A file which consists of extensions to three main ARKit classes that are used frequently in Depth Viewer: `ARPlaneAnchor`, `ARCamera`, and `ARFrame`. These extensions include various functions that display properties of the three classes. There are a few important functions that are used in `TrialManager.swift` that are especially important. For example, under `ARFrame`, the function `toLogFrame(type:trueNorthTransform:logMeshes:)` is used to create the `ARFrameDataLog` necessary to add and upload frames to Firebase. This function is called in `ARViewProvider.swift` to initialize a data log on line 101 (as of July 2, 2021, shown below). 
-
-    ...
-    // Capture every tenth frame and prep it for uploading to firebase
-    if self.frameCount % self.frameCaptureRate == 0 {
-        // Instantiate ARFrameDataLog type from current frame
-        let dataLog = frame.toLogFrame(type: "data", trueNorthTransform: nil, logMeshes: true)
-        // Upload this frame
-        if let dataLog = dataLog {
-            TrialManager.shared.addFrame(frame: dataLog)
-            print("Trial")
-        }
-    }
-    ...
+A file which consists of extensions to three main ARKit classes that are used frequently in Depth Viewer: `ARPlaneAnchor`, `ARCamera`, and `ARFrame`. These extensions include various functions that display properties of the three classes. There are a few important functions that are used in `TrialManager.swift` that are especially important. For example, under `ARFrame`, the function `toLogFrame(type:trueNorthTransform:logMeshes:)` is used to create the `ARFrameDataLog` necessary to add and upload frames to Firebase. This function is called in `ARViewProvider.swift` to initialize a data log on line 101 (as of July 2, 2021).
 
 Another important function is `getMeshArrays()`, which extracts the meshes created within an `ARFrame`. These meshes are uploaded onto Firebase before getting pulled, converted to a CSV file, and mapped.
 
