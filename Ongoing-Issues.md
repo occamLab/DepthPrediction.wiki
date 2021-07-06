@@ -1,0 +1,9 @@
+## Ongoing Issues
+
+Sometimes, there is a lot to do. Below is a TODO list, issues that are presently prevalent with this repo and any work related to it.
+
+- FCRN rendering: the training set used to train the FCRN CoreML model is made up of photographs that have been rotated. As a result, rendering images that are the correct orientation is difficult.
+
+- After the implementation of [`firebase`](https://github.com/occamLab/DepthPrediction/tree/firebase), the app crashes randomly due to a memory error. Note that this error is not captured in any logs, and it does not seem to crash consistently on the same task. 
+
+- @mmyeditha keeps screaming for no reason, and @ndhulipala1 says stupid things for no reason. Needs debugging, implementation of a machine learning model that does the opposite of these things required. @mario88mg is a god.
