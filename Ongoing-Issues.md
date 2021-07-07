@@ -9,3 +9,5 @@ Sometimes, there is a lot to do. Below is a TODO list, issues that are presently
 - **Important note**: As this is being written, Xcode 13 is in beta right now, as is iOS 15. If you are programming this in the beta version and other people in the occamlab are not using this, please do NOT push the `projectxcworkspace` file into Github. Otherwise, the code will not run on older versions of Xcode.
 
 - @mmyeditha keeps screaming for no reason, and @ndhulipala1 says stupid things for no reason. Needs debugging, implementation of a machine learning model that does the opposite of these things required. @mario88mg is a god.
+
+- emojis used to be in code that existed in this repo. Don't even ask. They're gone now but we haven't really recovered from it I think
