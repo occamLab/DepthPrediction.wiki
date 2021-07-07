@@ -6,4 +6,6 @@ Sometimes, there is a lot to do. Below is a TODO list, issues that are presently
 
 - After the implementation of [`firebase`](https://github.com/occamLab/DepthPrediction/tree/firebase), the app crashes randomly due to a memory error. Note that this error is not captured in any logs, and it does not seem to crash consistently on the same task. 
 
+- **Important note**: As this is being written, Xcode 13 is in beta right now, as is iOS 15. If you are programming this in the beta version and other people in the occamlab are not using this, please do NOT push the `projectxcworkspace` file into Github. Otherwise, the code will not run on older versions of Xcode.
+
 - @mmyeditha keeps screaming for no reason, and @ndhulipala1 says stupid things for no reason. Needs debugging, implementation of a machine learning model that does the opposite of these things required. @mario88mg is a god.
