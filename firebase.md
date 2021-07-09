@@ -6,6 +6,8 @@ Click [here](https://console.firebase.google.com/u/1/project/clew-sandbox/storag
 
 <img src="https://firebase.google.com/downloads/brand-guidelines/PNG/logo-standard.png" alt="firebase_logo" width="450"/>
 
+*Figure 1: Firebase Logo*
+
 ***
 
 ### Function
@@ -53,3 +55,38 @@ This file, which initializes and defines certain states of the app, has been mod
     }
 
 **Note** that the UID is a completely random string and does not store any of the user's personal information. 
+
+#### Meshes
+
+As of July 9, 2021, this app creates and uploads meshes onto Firebase, if the phone being used is a LiDAR phone. These meshes are uploaded as Protobuf files, where they then can be read, rewritten as PLY (Polygon) files, and displayed. Below I will show how to read and display these meshes, since they are uploaded from the application automatically. This is assuming you have went through the setup process of setting up your Google credentials locally and installed `gsutil`. If you have not, click here.
+
+<img src="https://github.com/occamLab/DepthPrediction/blob/main/Pictures/mac_hallways.png" alt="Mac_meshes" width="450"/>
+
+*Figure 2: Rendered mesh of parts of the first and second floor of the Miller Academic Center*
+
+1. If you have made the meshes on the `occam` lab phone, you can skip to step 3. Otherwise, it is important that when you run the app, you figure out what your iPhone's UUID and trial number is. To do this, with your phone plugged into your machine, run Depth Viewer. There should be a print statement with both your phone's unique UUID (which should look like a random string of letters and numbers) and a forward slash `/` followed by a trial identifier. You can ignore this trial number, since when you run the Depth Viewer a second time while it's not plugged in, the trial identifier will change. 
+
+2. Inside Depth Viewer, there is a folder called `FirebaseHelpers` and inside that another folder named `Proto`. There will be a file called `mesh_proc.py`, which is the file you will be running. At the top of the file is a dictionary with the names of certain phones and their UUIDs called `IPHONE_UUIDS`. Add a name for your phone in quotes, a colon, and your UUID in quotes, with the format `"name":"uuid"`.
+
+3. Once you have uploaded your data to Firebase by just scanning the space you want to scan with your phone, go to the [Clew Sandbox in Firebase](https://console.firebase.google.com/u/1/project/clew-sandbox/storage/clew-sandbox.appspot.com/files/~2F) and find a folder with your UUID on it. There will be a collection of folders with trial identifiers on it. Whichever trial you want to use, copy that name and keep it somewhere for now. You will need it in the next step.
+
+4. Open Terminal, and copy the following lines, and `cd` to your DepthPrediction directory in your computer. (Make sure you have `git checkout`ed to the `firebase` branch.) Now locate to the `Proto` folder from earlier with the following line.
+
+        cd Depth\ Viewer/FirebaseHelpers/Proto/
+
+    To run `mesh_proc.py`, there are three arguments required: a desired name for the resulting PLY file, the name of the phone being used (which is either `occam` or the name that you just entered into `IPHONE_UUIDS`), and the trial identifier, which you should have copied or saved from step 3.
+
+        python3 mesh_proc.py filename iphone_name trial_name
+
+    An example of running the file might look like this:
+
+        python3 mesh_proc.py object occam jKlaksOKI123jJAJmspp
+
+    The `mesh_proc.py` script will look under the `occam` directory in Firebase and under the trial folder specified, and it will proceed to download every single file from that trial. It will then filter through the Protobuf files, localize the vertices into the global coordinate system, and write these points down onto one PLY file, which will be called `object.ply` in this case and will be located in the same folder as `mesh_proc.py`. 
+
+5. There are many ways to render a PLY file. One of those ways is by using MATLAB. After opening MATLAB, use the command/terminal window to `cd` to the `Proto` folder again. Copy the following lines into the terminal.
+
+        cloud = pcread('object.ply')
+        pcshow(cloud)
+
+    Replace `'object.ply'` with the appropriate filename, if applicable. Now you should get a pop up page with your rendered mesh!
