@@ -56,7 +56,7 @@ This file, which initializes and defines certain states of the app, has been mod
 
 **Note** that the UID is a completely random string and does not store any of the user's personal information. 
 
-#### Meshes
+# Mesh Rendering
 
 As of July 9, 2021, this app creates and uploads meshes onto Firebase, if the phone being used is a LiDAR phone. These meshes are uploaded as Protobuf files, where they then can be read, rewritten as PLY (Polygon) files, and displayed. Below I will show how to read and display these meshes, since they are uploaded from the application automatically. This is assuming you have went through the setup process of setting up your Google credentials locally and installed `gsutil`. If you have not, click here.
 
