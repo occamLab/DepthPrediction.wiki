@@ -1,0 +1,10 @@
+This is the wiki page for all work regarding the retraining of Pointnet for detection of planes in LiDAR and FCRN generated point clouds
+
+### Setup
+All dependencies are contained within the `requirements.txt` file. To install these dependencies, run `pip install -r requirements.txt`. Since these packages are installed using pip, I recommend using venv rather than conda.
+
+__M1 Macs__
+Open3D doesn't have a build for M1 _(of course it doesn't)_, so you have to build it from source. Follow the instructions from the Open3D site, but be sure that you do them from a Rosetta Terminal. To get a Rosetta Terminal, open the Applications folder, right click on Terminal, go to 'Get Info', and enable the option to launch using Rosetta. _I recommend creating a clone of Terminal that only launches in Rosetta, as it's annoying to switch back and forth. Also, I haven't actually gotten Open3D to build on M1_
+
+### Behind the scenes
+Open3D contains an inbuild function, `pointcloud.segment_plane()`. This function runs RANSAC on the points in the point cloud to generate the best-fit plane. The `segment_plane` function contains three parameters: distance_threshold, ransac_n, and num_iterations. Distance_threshold determines how far away a point can be to still be considered to be within the same plane, ransac_n is the minimum number of points that can be used to define a plane, and num_iterations is the number of iterations that it runs segment_plane to search for the best plane. Ransac_n and distance_threshold can possibly be further tweaked. Currently, we require a minimum of 5000 points to exist within a plane for it to be defined. In our function, we run segment_plane in a loop, removing the points within each plane during each iteration until less than 5000 points remain in the overall mesh. We return three lists: centers, extents, and normals. These respectively contain the center points of each plane, extents of their size, and normal vectors. These three inputs are required for convertion to SUN_RGB data. 
