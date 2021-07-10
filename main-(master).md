@@ -5,6 +5,12 @@ A modern variation of the [NewFastDepth](https://github.com/occamLab/DepthPredic
 
 Since the original NewFastDepth branch was [merged](https://github.com/occamLab/DepthPrediction/pull/3) into the main/master branch on June 22, 2021, there have been numerous updates with the app listed below. The updates are listed in order from most recent to oldest.
 
+July 10, 2021
+- Originally, the image rendered within Depth Viewer would be rotated 90 degrees counterclockwise. This has been fixed.
+- The app utilizes memory more efficiently, making it less prone to crashes.
+- Added code for neural network training: NetAdapt and VoteNet. Can be located in the [netadapt](https://github.com/occamLab/DepthPrediction/tree/main/netadapt) and [votenet](https://github.com/occamLab/DepthPrediction/tree/main/votenet).
+- Mesh files are now uploaded to Firebase as a protobuf file.
+
 June 30, 2021
 - The [firebase](https://github.com/occamLab/DepthPrediction/tree/firebase) branch was [merged](https://github.com/occamLab/DepthPrediction/pull/4) into main, now enabling a connection between our app and the Google Firebase backend. Our app's data is sent to the Clew Sandbox server.
 
