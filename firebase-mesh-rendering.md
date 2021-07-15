@@ -74,7 +74,7 @@ As of July 9, 2021, this app creates and uploads meshes onto Firebase, if the ph
 
         cd Depth\ Viewer/FirebaseHelpers/Proto/
 
-    To run `mesh_proc.py`, there are three arguments required: a desired name for the resulting PLY file, the name of the phone being used (which is either `occam` or the name that you just entered into `IPHONE_UUIDS`), and the trial identifier, which you should have copied or saved from step 3.
+    Before running the program, it is important to clear out a meshes folder within the same directory, if there is one. This is where all of the data from Firebase will be written to. You can do this by simply just deleting the entire folder, as the program will create this folder if it does not already exist. To run `mesh_proc.py`, there are three arguments required: a desired name for the resulting PLY file, the name of the phone being used (which is either `occam` or the name that you just entered into `IPHONE_UUIDS`), and the trial identifier, which you should have copied or saved from step 3.
 
         python3 mesh_proc.py filename iphone_name trial_name
 
@@ -84,7 +84,7 @@ As of July 9, 2021, this app creates and uploads meshes onto Firebase, if the ph
 
     The `mesh_proc.py` script will look under the `occam` directory in Firebase and under the trial folder specified, and it will proceed to download every single file from that trial. It will then filter through the Protobuf files, localize the vertices into the global coordinate system, and write these points down onto one PLY file, which will be called `object.ply` in this case and will be located in the same folder as `mesh_proc.py`. 
 
-5. There are many ways to render a PLY file. One of those ways is by using MATLAB. After opening MATLAB, use the command/terminal window to `cd` to the `Proto` folder again. Copy the following lines into the terminal.
+5. There are many ways to render a PLY file. One of those ways is by using MATLAB. After opening MATLAB, use the command/terminal window to `cd` to the `Proto` folder again. The PLY files will be written into the `mesh_plys` folder so `cd` into there as well. Copy the following lines into the terminal.
 
         cloud = pcread('object.ply')
         pcshow(cloud)
