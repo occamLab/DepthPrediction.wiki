@@ -66,6 +66,10 @@ As of July 9, 2021, this app creates and uploads meshes onto Firebase, if the ph
 
 1. Once you have uploaded your data to Firebase by just scanning the space you want to scan with your phone, go to the [Clew Sandbox in Firebase](https://console.firebase.google.com/u/1/project/clew-sandbox/storage/clew-sandbox.appspot.com/files/~2F) and find the folder with your phone's UUID on it. (If you run the app for the first time with your computer connected, your UUID will be printed along with the trial string. Search for it in the logs.) There will be a collection of folders with trial identifiers on it. Whichever trial you want to use, copy that name along with the UUID, as shown in Figure 3.
 
+<img src="https://github.com/occamLab/DepthPrediction/blob/firebase/Pictures/trial_path.png" alt="trial_path" width="550"/>
+
+*Figure 3: The path to the trial used in the example. Extracted from Firebase by highlighting the path once you are inside the directory.*
+
 2. Open Terminal, and copy the following lines, and `cd` to your DepthPrediction directory in your computer. (Make sure you have `git checkout`ed to the `firebase` branch.) Now locate to the `Proto` folder from earlier with the following line.
 
         cd Depth\ Viewer/FirebaseHelpers/Proto/
