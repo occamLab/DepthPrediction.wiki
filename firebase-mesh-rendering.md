@@ -58,35 +58,31 @@ This file, which initializes and defines certain states of the app, has been mod
 
 # Mesh Rendering
 
-As of July 9, 2021, this app creates and uploads meshes onto Firebase, if the phone being used is a LiDAR phone. These meshes are uploaded as Protobuf files, where they then can be read, rewritten as PLY (Polygon) files, and displayed. Below I will show how to read and display these meshes, since they are uploaded from the application automatically. This is assuming you have went through the setup process of setting up your Google credentials locally and installed `gsutil`. If you have not, click here.
+As of July 9, 2021, this app creates and uploads meshes onto Firebase, if the phone being used is a LiDAR phone. These meshes are uploaded as Protobuf files, where they then can be read, rewritten as PLY (Polygon) files, and displayed. Below I will show how to read and display these meshes, since they are uploaded from the application automatically. This is assuming you have went through the setup process of setting up your Google credentials locally and installed `gsutil`. If you have not, [click here](https://github.com/occamLab/DepthPrediction/wiki/Setting-Up-Credentials-and-gsutil).
 
 <img src="https://github.com/occamLab/DepthPrediction/blob/main/Pictures/mac_hallways.png" alt="Mac_meshes" width="450"/>
 
 *Figure 2: Rendered mesh of parts of the first and second floor of the Miller Academic Center*
 
-1. If you have made the meshes on the `occam` lab phone, you can skip to step 3. Otherwise, it is important that when you run the app, you figure out what your iPhone's UUID and trial number is. To do this, with your phone plugged into your machine, run Depth Viewer. There should be a print statement with both your phone's unique UUID (which should look like a random string of letters and numbers) and a forward slash `/` followed by a trial identifier. You can ignore this trial number, since when you run the Depth Viewer a second time while it's not plugged in, the trial identifier will change. 
+1. Once you have uploaded your data to Firebase by just scanning the space you want to scan with your phone, go to the [Clew Sandbox in Firebase](https://console.firebase.google.com/u/1/project/clew-sandbox/storage/clew-sandbox.appspot.com/files/~2F) and find the folder with your phone's UUID on it. (If you run the app for the first time with your computer connected, your UUID will be printed along with the trial string. Search for it in the logs.) There will be a collection of folders with trial identifiers on it. Whichever trial you want to use, copy that name along with the UUID, as shown in Figure 3.
 
-2. Inside Depth Viewer, there is a folder called `FirebaseHelpers` and inside that another folder named `Proto`. There will be a file called `mesh_proc.py`, which is the file you will be running. At the top of the file is a dictionary with the names of certain phones and their UUIDs called `IPHONE_UUIDS`. Add a name for your phone in quotes, a colon, and your UUID in quotes, with the format `"name":"uuid"`.
-
-3. Once you have uploaded your data to Firebase by just scanning the space you want to scan with your phone, go to the [Clew Sandbox in Firebase](https://console.firebase.google.com/u/1/project/clew-sandbox/storage/clew-sandbox.appspot.com/files/~2F) and find a folder with your UUID on it. There will be a collection of folders with trial identifiers on it. Whichever trial you want to use, copy that name and keep it somewhere for now. You will need it in the next step.
-
-4. Open Terminal, and copy the following lines, and `cd` to your DepthPrediction directory in your computer. (Make sure you have `git checkout`ed to the `firebase` branch.) Now locate to the `Proto` folder from earlier with the following line.
+2. Open Terminal, and copy the following lines, and `cd` to your DepthPrediction directory in your computer. (Make sure you have `git checkout`ed to the `firebase` branch.) Now locate to the `Proto` folder from earlier with the following line.
 
         cd Depth\ Viewer/FirebaseHelpers/Proto/
 
-    Before running the program, it is important to clear out a meshes folder within the same directory, if there is one. This is where all of the data from Firebase will be written to. You can do this by simply just deleting the entire folder, as the program will create this folder if it does not already exist. To run `mesh_proc.py`, there are three arguments required: a desired name for the resulting PLY file, the name of the phone being used (which is either `occam` or the name that you just entered into `IPHONE_UUIDS`), and the trial identifier, which you should have copied or saved from step 3.
+    Before running the program, it is important to clear out a meshes folder within the same directory, if there is one. This is where all of the data from Firebase will be written to. You can do this by simply just deleting the entire folder, as the program will create this folder if it does not already exist. To run `mesh_proc.py`, there are three arguments required: a desired name for the resulting mesh PLY file, the trial path (which was copied from step 1), and the frame number with the raycast that you want turned into a heat map and point cloud. The format of these arguments will appear as below.
 
-        python3 mesh_proc.py filename iphone_name trial_name
+        python3 mesh_proc.py filename trial_path raycast_frame
 
     An example of running the file might look like this:
 
-        python3 mesh_proc.py object occam jKlaksOKI123jJAJmspp
+        python3 mesh_proc.py object xoFB0BSavaYuBc6ghQMfWPzSMyv2/494F813F-E7AD-4E4D-89DB-F1C637CE735A 16
 
-    The `mesh_proc.py` script will look under the `occam` directory in Firebase and under the trial folder specified, and it will proceed to download every single file from that trial. It will then filter through the Protobuf files, localize the vertices into the global coordinate system, and write these points down onto one PLY file, which will be called `object.ply` in this case and will be located in the same folder as `mesh_proc.py`. 
+    The `mesh_proc.py` script will look under the directory in Firebase specified by your trial path, and it will proceed to download every single file from that trial. It will then filter through the Protobuf files, localize the vertices into the global coordinate system, and write these points down onto one PLY file, which will be called `object.ply` in this case and will be located in the same folder as `mesh_proc.py`. Additionally, since you specified frame 16 as the frame from which you want the raycast data, that data will be extracted from the `framemetadata.json` file and parsed into two PLY files. One will be a heat map called `raycast_heatmap.ply` and the other will be a point cloud called `raycast_pointcloud.ply`. All three of these PLY files will be found in the `mesh_plys` folder.
 
-5. There are many ways to render a PLY file. One of those ways is by using MATLAB. After opening MATLAB, use the command/terminal window to `cd` to the `Proto` folder again. The PLY files will be written into the `mesh_plys` folder so `cd` into there as well. Copy the following lines into the terminal.
+3. There are many ways to render a PLY file. One of those ways is by using MATLAB. After opening MATLAB, use the command/terminal window to `cd` to the `Proto` folder again. The PLY files will be written into the `mesh_plys` folder so `cd` into there as well. Copy the following lines into the terminal.
 
         cloud = pcread('object.ply')
         pcshow(cloud)
 
-    Replace `'object.ply'` with the appropriate filename, if applicable. Now you should get a pop up page with your rendered mesh!
+    Replace `'object.ply'` with the appropriate filename, if applicable. Now you should get a pop up page with your rendered mesh and rendered raycast data!
