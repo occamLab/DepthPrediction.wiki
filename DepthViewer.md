@@ -7,7 +7,7 @@ Since this app was duplicated from the `firebase` branch, it uploads data to Fir
 
 **Note:** This phone does not collect raycasting data because raycasting slows down the frame rate.
 
-![AppIcon](https://github.com/occamLab/DepthPrediction/blob/main/Depth%20Viewer/Assets.xcassets/AppIcon.appiconset/appicon.png)
+<img src="https://github.com/occamLab/DepthPrediction/blob/DepthViewer/Depth%20Viewer/Assets.xcassets/AppIcon.appiconset/Untitled-1.png" alt="AppIcon" width="256"/>
 
 *Figure 1: Depth Viewer app icon*
 
