@@ -32,6 +32,6 @@ Once you have installed it, follow the instructions [here](https://www.vlfeat.or
 
     vl_compilenn('enableGpu', true, 'cudaPath', '/usr/local/cuda-11', 'enableImreadJpeg', true)
     
-Replace the path that we used for where `cuda-11` was stored appropriately. Optionally, you can specify that you are using the Cuda compiler NVCC by typing `'cudaMethod', 'nvcc, '`  before `'cudaPath'` in the line above, although it should use NVCC automatically anyways.
+Replace the path that we used for where `cuda-11` was stored appropriately. Optionally, you can specify that you are using the Cuda compiler NVCC by typing `'cudaMethod', 'nvcc', `  before `'cudaPath'` in the line above, although it should use NVCC automatically anyways.
 
 Once it is set up, go back to the `open-cv` directory. If you plan on running `evaluateNYU.m` inside the `matlab` folder, make sure to change the version of MatConvNet that you are using at the top of the file. Do the same for `setupMatConvNet.m`, and likewise for `evaluateMake3D.m` if you plan on running that. If all is done correctly and you run `evaluateNYU` in your MATLAB terminal, it should download a sample dataset and run it through FCRN. 
