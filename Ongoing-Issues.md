@@ -12,7 +12,9 @@ Sometimes, there is a lot to do. Below is a TODO list, issues that are presently
 
 - ~~When meshes are being converted into protobufs, a unique identifier is embedded into each file. However, as the files are getting uploaded, meshes are getting deleted as the phone scans.~~
 
-- The project needs to get cleaned every time new code needs to get pushed to the phone; otherwise, there will be a SIGABRT thrown in `AppDelegate` and the app will crash.
+- ~~The project needs to get cleaned every time new code needs to get pushed to the phone; otherwise, there will be a SIGABRT thrown in `AppDelegate` and the app will crash.~~
+
+- Since the Depth Prediction algorithm is not good at detecting the depth of close objects and perceives them as farther away, `rawFeaturePoints` are shown to be closer to the camera, while the actual objects produced in the point cloud by FCRN are farther away.
 
 - **Important note**: As this is being written, Xcode 13 is in beta right now, as is iOS 15. If you are programming this in the beta version and other people in the occamlab are not using this, please do NOT push the `projectxcworkspace` file into Github. Otherwise, the code will not run on older versions of Xcode.
 
