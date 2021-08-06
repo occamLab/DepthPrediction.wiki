@@ -1,5 +1,5 @@
 ## The Open-CV model.
-This branch contains the original DepthPrediction model written in Python and Matlab using tensorflow. 
+This branch contains the original DepthPrediction model written in Python and Matlab using tensorflow and an implementation where we feed live camera images from a laptop into FCRN. This is for testing purposes only.
 ### Program Architecture
 The `predict.py` file handles sending the image to the tensorflow model and retrieves a matplotlib plot representing the heatmap. The input to the prediction function is a PIL object, which represents an image processed in Python's Pillow library. The `imgwrapper.py` file uses open-cv to capture images from the front camera (webcam) and converts them to PIL files, which are then sent to the predict function. It also handles plotting the matplotlib plot. The `plot_mpl` function runs the original implementation and plots the image in matplotlib. The `plot_cv` function plots it as an open-cv grayscale image, which allows for more flexibility with saving the image.
 ### Running the model
@@ -14,10 +14,6 @@ The dependencies of this model are the following
 - numpy
 - pillow
 - matplotlib
-
-We recommend using conda to install these libraries, particularly tensorflow, and create a virtual environment. Installation instructions for conda can be found [here](https://docs.conda.io/projects/conda/en/latest/user-guide/install/). Make sure to install conda to your home directory (it makes everything easier). 
-
-**For M1 mac users**, follow [this](https://developer.apple.com/metal/tensorflow-plugin/) guide to install tensorflow. All other plugins can be installed through conda normally. [This](https://naturale0.github.io/machine%20learning/setting-up-m1-mac-for-both-tensorflow-and-pytorch) is a good set of instructions for how to install pytorch and tensorflow on M1 macs. Once pytorch has optimized for M1 (pls facebook) this method will be obsolete. The tensorflow instructions in the tutorial are outdated and should be replaced with those on the apple site linked above.
 
 Install packages using `conda install <package name>`.
 ### Changes from the original repository

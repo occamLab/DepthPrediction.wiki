@@ -5,6 +5,7 @@ Sometimes, there is a lot to do. Below is a TODO list, issues that are presently
 ### Training Models
 
 - ~~FCRN rendering: the training set used to train the FCRN CoreML model is made up of photographs that have been rotated. As a result, rendering images that are the correct orientation is difficult.~~
+- Whenever we use pools in `gen_data.py` in the pointnet branch, it freezes up the entire computer. Breaking jobs of 10,000 files into smaller jobs of around 250 images seems to be best for maintaining system performance (i'm just too lazy to change the old code -_-)
 
 ### Depth Viewer
 
