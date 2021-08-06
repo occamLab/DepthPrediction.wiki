@@ -22,4 +22,5 @@ Inside of the `OFFICIAL_SUNRGBD` folder, located in `votenet/sunrgbd/OFFICIAL_SU
 
 After extracting and checking the data, run the sunrgbd extraction script with `python3 sunrgbd_data.py --gen_v2_data`. This part may be a bit jank, as I had to really quickly change their script to work (if it doesn't work check the data paths inside of the sunrgbd_object class initializer). After it's done running, you're ready to train! For our Ubuntu machine, only the 1060 is compatible with pytorch (the other ones are ancient), so we run `CUDA_VISIBLE_DEVICES=0 python3 train.py --use_sunrgbd_v2 --batch_size=3`. The batch size is dependent on your VRAM. With the 3GB 1060, we were only able to run a batch size of 3 without running into memory issues. We may have to look into changing the learning rate, as the default LR is tuned to a batch size of 8 (for the beeg boy G :poop:'s)
 
-### 
+### Current State
+- running into an issue with the eval stage of the training script. Looks like it's due to an empty label file or something else being empty..
