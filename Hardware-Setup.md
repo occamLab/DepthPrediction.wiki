@@ -1,6 +1,6 @@
 Running Deep Learning models and neural networks locally can be difficult, as these models often depend on outdated libraries, hardware, and sometimes older versions of python. This is a guide on how to set up an Ubuntu machine to easily handle loading different neural networks found online.
 
-## Hardware Setup
+## Ubuntu Setup
 Most (if not all) models depend on CUDA in some way. CUDA is a parallel computing platform and application programming interface model created by Nvidia, and as such only runs on Nvidia GPUs. The server in the Occam Lab contains three Nvidia GPUs, two Quadro K5000s and a Quadro K420. The first part of setup is to install the proper Nvidia drivers and CUDA version.
 
 ### Installing Drivers
