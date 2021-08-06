@@ -1,5 +1,5 @@
 ## The Open-CV model.
-This branch contains the original DepthPrediction model written in Python and Matlab using tensorflow. 
+This branch contains the original DepthPrediction model written in Python and Matlab using tensorflow and an implementation where we feed live camera images from a laptop into FCRN. This is for testing purposes only.
 ### Program Architecture
 The `predict.py` file handles sending the image to the tensorflow model and retrieves a matplotlib plot representing the heatmap. The input to the prediction function is a PIL object, which represents an image processed in Python's Pillow library. The `imgwrapper.py` file uses open-cv to capture images from the front camera (webcam) and converts them to PIL files, which are then sent to the predict function. It also handles plotting the matplotlib plot. The `plot_mpl` function runs the original implementation and plots the image in matplotlib. The `plot_cv` function plots it as an open-cv grayscale image, which allows for more flexibility with saving the image.
 ### Running the model
