@@ -26,3 +26,9 @@ After extracting and checking the data, run the sunrgbd extraction script with `
 - running into an issue with the eval stage of the training script. Looks like it's due to an empty label file or something else being empty..
 - Still have to edit some dataset params with mean bbox sizes of new classes and have to change the sunrgbd_utils.type2class dict (also probably other dataset params that I changed
 - __might__ run into issues running the tensorflow predict.py FCRN file. If there are issues, replace 'import tensorflow.compat.v1 as tf' with 'import tensorflow as tf'
+
+### Next Steps
+- Evaluate the current model
+- Try to evaluate with actual furniture classification rather than calling them generic objects
+- Test this training method against the original training method using FCRN scans as benchmarks
+- Look into 2D image segmentation and translating 2D segmented pixels into pcd space as an alternative/explore differences
